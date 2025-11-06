@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover" />
+  <title>Panel — phương rose 🥷🏻</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- canvas nền 3D -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Panel (kích thước tối ưu iPhone 12 ~ 390px) -->
+  <main class="panel" role="main" aria-label="Control Panel">
+    <header class="panel-header">
+      <div>
+        <h1>Panel AIM</h1>
+        <p class="admin">Admin: <strong>phương rose 🥷🏻</strong></p>
+      </div>
+      <div class="badge">iPhone 12 View</div>
+    </header>
+
+    <section class="controls">
+      <!-- Row chức năng (checkbox cho phép chọn nhiều) -->
+      <div class="grid">
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="aimbot">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Aimbot</h3>
+          </div>
+          <p class="desc">Hỗ trợ ngắm tự động </p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="aimlock">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Aimlock</h3>
+          </div>
+          <p class="desc">Khóa mục tiêu </p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="norecoil">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>NoRecoil</h3>
+          </div>
+          <p class="desc">Giảm giật </p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="nhay">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Nhạy</h3>
+          </div>
+          <p class="desc">Tăng độ nhạy cảm ứng</p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="headlock">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Headlock</h3>
+          </div>
+          <p class="desc">Khóa tâm vào đầu (mô phỏng)</p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="sensitivity">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Sensitivity</h3>
+          </div>
+          <p class="desc">Bật/tắt chế độ sensitivity</p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="aimtrick-ump">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Aimtrick UMP</h3>
+          </div>
+          <p class="desc">Chế độ Aimtrick cho UMP (mô phỏng)</p>
+        </label>
+
+        <label class="fn-card">
+          <input type="checkbox" class="fn-checkbox" data-key="aimtrick-m1887">
+          <div class="fn-top">
+            <span class="dot"></span>
+            <h3>Aimtrick M1887</h3>
+          </div>
+          <p class="desc">Chế độ Aimtrick cho M1887 (mô phỏng)</p>
+        </label>
+      </div>
+
+      <!-- Sliders -->
+      <div class="sliders">
+        <div class="slide-card">
+          <label>Speed <span id="speedVal">50</span></label>
+          <input id="speed" type="range" min="0" max="200" value="50">
+        </div>
+
+        <div class="slide-card">
+          <label>Sensitivity <span id="sensitivityVal">50</span></label>
+          <input id="sensitivity" type="range" min="0" max="100" value="50">
+        </div>
+
+        <div class="slide-card">
+          <label>Buff màn (0-200) <span id="buffVal">100</span></label>
+          <input id="buff" type="range" min="0" max="200" value="100">
+        </div>
+      </div>
+
+      <!-- Controls action -->
+      <div class="actions">
+        <button id="enableAll" class="btn">Bật tất cả</button>
+        <button id="disableAll" class="btn outline">Tắt tất cả</button>
+        <button id="bulkToggle" class="btn ghost">Chọn/Bật cùng lúc</button>
+      </div>
+
+      <div id="log" class="log" aria-live="polite">Sẵn sàng — chọn chức năng để thử.</div>
+    </section>
+
+    <footer class="panel-footer">
+     
+    </footer>
+  </main>
+
+  <audio id="sndOn">
+    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_8d1b5b1f02.mp3?filename=button-16.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="sndOff">
+    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_5b0c2e1f2f.mp3?filename=button-5.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
